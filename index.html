@@ -7,13 +7,32 @@
 body{margin:0;background:#04080b;overflow:hidden}
 canvas{display:block;width:100vw;height:100dvh;cursor:grab;touch-action:none}
 canvas:active{cursor:grabbing}
+#welcome{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#04332c88,transparent 65%)}
+#badge{color:#ffe7a4;letter-spacing:.38em;text-indent:.38em;font:600 clamp(12px,3.6vw,17px) monospace;margin:18px 0 34px}
+#enter{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 42px;border:1px solid #fff2bc;border-radius:36px;background:linear-gradient(120deg,#ffe294,#fff2bc,#ebba54);color:#11231f;box-shadow:0 0 35px #ffcb4f42;font:bold 22px/1.45 Tahoma,Arial,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#enter:hover,#enter:focus-visible{transform:scale(1.05);box-shadow:0 0 45px #ffcb4f77}
+#enter:focus-visible{outline:2px solid white;outline-offset:5px}
+#star{font:bold clamp(9px,2.3vh,16px)/1 monospace;color:#ffe68f;text-shadow:0 0 10px #ffcf49,0 0 30px #e7a02b;margin:0;animation:glimmer 2s infinite alternate}
+@keyframes glimmer{to{filter:brightness(1.35);transform:translateY(-5px)}}
 </style>
 <canvas aria-label="Merry Christmas — AI Department"></canvas>
+<div id="welcome">
+<pre id="star" aria-hidden="true">      *
+     ###
+     ###
+*************
+  #########
+   #######
+   ### ###
+  **     **</pre>
+<div id="badge">AI DEPARTMENT</div>
+<button id="enter" lang="ar" dir="rtl" aria-label="ادخل وشغّل الأغنية">ادخل 🎄<svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path fill="currentColor" d="M2 1L17 10 2 19Z"/></svg></button>
+</div>
 <audio loop preload="auto" src="./audio/music.mp3"></audio>
 <script>
 const $=s=>document.querySelector(s),canvas=$('canvas'),c=canvas.getContext('2d');
 const tau=Math.PI*2,clamp=x=>Math.min(1,Math.max(0,x));
-let W,H,X,Y,S,treeWidth,seed=17,started=performance.now(),angle=0,drag=null,speed=0,last=0;
+let W,H,X,Y,S,treeWidth,seed=17,started=null,angle=0,drag=null,speed=0,last=0;
 const rand=()=> (seed=seed*16807%2147483647)/2147483647;
 const snow=Array.from({length:610},()=>[rand(),rand(),rand(),rand()*tau]);
 let sparks=[];
@@ -169,6 +188,7 @@ function caption(text,y,size,t,color,start){
 function frame(now){
  requestAnimationFrame(frame);
  if(now-last<30)return;
+ if(started===null){winter(now/1000);last=now;return}
  const dt=Math.min(.06,(now-last)/1000),t=(now-started)/1000;last=now;
  if(drag===null){angle+=dt*(.54+speed);speed*=.93}
  christmas(t);
@@ -182,18 +202,20 @@ function frame(now){
  sparks=sparks.filter(p=>p.life>0)
 }
 const audio=$('audio');
-let needsGesture=true;
 function playMusic(){
- audio.play().then(()=>{needsGesture=false}).catch(()=>{needsGesture=true})
+ audio.play().catch(()=>{})
 }
-audio.currentTime=0;
-playMusic();
-let downX,downY,startingMusic;
+$('#enter').onclick=()=>{
+ audio.currentTime=0;
+ playMusic();
+ started=performance.now();
+ $('#welcome').remove()
+};
+let downX,downY;
 canvas.onpointerdown=e=>{
- startingMusic=needsGesture;
  downX=e.clientX;downY=e.clientY;
  drag=e.clientX;canvas.setPointerCapture(e.pointerId);
- if(!startingMusic&&performance.now()-started<12000)started=performance.now()-12500;
+ if(performance.now()-started<12000)started=performance.now()-12500;
  for(let i=0;i<38;i++)sparks.push({x:e.clientX,y:e.clientY,dx:rand()*230-115,dy:rand()*240-165,life:rand()+.3})
 };
 canvas.onpointermove=e=>{if(drag!==null){const d=(e.clientX-drag)/(115*S);angle+=d;speed=20*d;drag=e.clientX}};
@@ -203,13 +225,10 @@ function toggleAudio(){
  else audio.pause()
 }
 canvas.onpointerup=e=>{
- if(startingMusic){playMusic();return}
  if(Math.hypot(e.clientX-downX,e.clientY-downY)<8)toggleAudio()
 };
 onkeydown=e=>{
- if(e.repeat)return;
- if(needsGesture)playMusic();
- else if(e.code==='KeyM')toggleAudio()
+ if(started!==null&&!e.repeat&&e.code==='KeyM')toggleAudio()
 };
 requestAnimationFrame(frame)
 </script>
