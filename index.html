@@ -9,22 +9,69 @@ canvas{display:block;width:100vw;height:100dvh;cursor:grab;touch-action:none}
 canvas:active{cursor:grabbing}
 #welcome{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#04332c88,transparent 65%)}
 #badge{color:#ffe7a4;letter-spacing:.38em;text-indent:.38em;font:600 clamp(12px,3.6vw,17px) monospace;margin:18px 0 34px}
-#enter{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 42px;border:1px solid #fff2bc;border-radius:36px;background:linear-gradient(120deg,#ffe294,#fff2bc,#ebba54);color:#11231f;box-shadow:0 0 35px #ffcb4f42;font:bold 22px/1.45 Tahoma,Arial,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
-#enter:hover,#enter:focus-visible{transform:scale(1.05);box-shadow:0 0 45px #ffcb4f77}
+#enter{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 42px;border:1px solid #70edaf;border-radius:36px;background:linear-gradient(120deg,#11965b,#07804c,#04633d);color:#ffffff;box-shadow:0 0 35px #18ec8942;font:bold 22px/1.45 Tahoma,Arial,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#enter:hover,#enter:focus-visible{transform:scale(1.05);box-shadow:0 0 45px #18ec8977}
 #enter:focus-visible{outline:2px solid white;outline-offset:5px}
-#star{font:bold clamp(9px,2.3vh,16px)/1 monospace;color:#ffe68f;text-shadow:0 0 10px #ffcf49,0 0 30px #e7a02b;margin:0;animation:glimmer 2s infinite alternate}
-@keyframes glimmer{to{filter:brightness(1.35);transform:translateY(-5px)}}
+#friend{height:min(46dvh,78vw,350px);overflow:visible}
+#head{transform-origin:160px 178px;animation:nod 2s ease-in-out alternate infinite}
+#balloon{transform-origin:227px 191px;animation:sway 2.5s ease-in-out alternate infinite}
+#wave{transform-origin:126px 202px;animation:wave .68s ease-in-out alternate infinite}
+@keyframes nod{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@keyframes wave{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){#friend g{animation:none}}
+@media(max-height:400px){#badge{margin:5px 0 12px}}
 </style>
 <canvas aria-label="Merry Christmas — AI Department"></canvas>
 <div id="welcome">
-<pre id="star" aria-hidden="true">      *
-     ###
-     ###
-*************
-  #########
-   #######
-   ### ###
-  **     **</pre>
+<svg id="friend" viewBox="0 0 320 310" aria-hidden="true">
+<defs>
+<linearGradient id="red" x2=".7" y2="1"><stop stop-color="#ff6763"/><stop offset=".5" stop-color="#f32639"/><stop offset="1" stop-color="#a8092d"/></linearGradient>
+<radialGradient id="skin" cx=".46" cy=".32" r=".72"><stop stop-color="#ffe1ad"/><stop offset="1" stop-color="#ed995d"/></radialGradient>
+<linearGradient id="coat" x2="0" y2="1"><stop stop-color="#28bf90"/><stop offset="1" stop-color="#006554"/></linearGradient>
+<linearGradient id="snow" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d6e5ef"/></linearGradient>
+</defs>
+<ellipse cx="160" cy="293" rx="68" ry="6" fill="#94ffe1" opacity=".12"/>
+<g id="balloon">
+<path d="M265 103Q285 151 227 191Q209 210 225 231" fill="none" stroke="#ffe4b6" stroke-width="1.6"/>
+<path fill="url(#red)" d="M265 105C231 85 219 51 232 28C245 4 285 4 299 29C313 56 294 89 265 105L271 112L260 112Z"/>
+<path d="M240 45Q241 29 257 24" fill="none" stroke="#fff" stroke-width="7" opacity=".74" stroke-linecap="round"/>
+<circle cx="240" cy="56" r="3" fill="#fff" opacity=".68"/>
+<path fill="#ffdf85" d="M268 42l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
+</g>
+<g fill="#1b3049" stroke="#091521" stroke-width="3">
+<rect x="126" y="242" width="27" height="43" rx="12" transform="rotate(9 139 245)"/>
+<rect x="165" y="242" width="27" height="43" rx="12" transform="rotate(-9 178 245)"/>
+<path d="M147 273Q125 266 114 276Q104 287 115 291H146Q151 288 147 273M172 273Q194 266 205 276Q215 287 204 291H173Q168 288 172 273"/>
+</g>
+<g id="wave">
+<path d="M135 210Q98 209 82 173" fill="none" stroke="#008365" stroke-width="26" stroke-linecap="round"/>
+<path d="M74 176C54 163 56 141 68 138Q81 134 84 153Q95 140 97 155L91 173Z" fill="url(#red)"/>
+<rect x="67" y="170" width="31" height="13" rx="6" fill="url(#snow)" transform="rotate(-21 82 176)"/>
+</g>
+<path d="M182 207Q207 218 224 196" fill="none" stroke="#008365" stroke-width="25" stroke-linecap="round"/>
+<circle cx="228" cy="189" r="14" fill="url(#red)"/><circle cx="218" cy="185" r="6" fill="#ff5d51"/>
+<path d="M207 191L226 208" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+<path d="M119 248Q120 191 141 181H177Q198 191 199 248Q162 263 119 248" fill="url(#coat)"/>
+<path d="M122 248Q160 258 196 248" fill="none" stroke="url(#snow)" stroke-width="10" stroke-linecap="round"/>
+<path d="M160 208V240M146 216L174 232M174 216L146 232M155 212L160 217L165 212M155 236L160 231L165 236" stroke="#f1fff2" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M177 185L198 228" stroke="#ffad28" stroke-width="18"/>
+<path d="M132 184Q162 199 189 183" stroke="#ffcf54" stroke-width="20" fill="none" stroke-linecap="round"/>
+<g id="head">
+<circle cx="96" cy="134" r="15" fill="#ee9259"/><circle cx="224" cy="134" r="15" fill="#ee9259"/>
+<rect x="94" y="73" width="132" height="114" rx="56" fill="url(#skin)"/>
+<path fill="#3a221d" d="M95 139Q70 59 156 63Q246 60 224 138Q214 118 207 100Q189 115 164 113L178 99Q156 116 126 114L136 103Q107 111 95 139"/>
+<g fill="#fc735e" opacity=".65"><ellipse cx="118" cy="149" rx="12" ry="6"/><ellipse cx="201" cy="149" rx="12" ry="6"/></g>
+<path d="M121 137Q132 120 143 137M177 137Q188 120 199 137" fill="none" stroke="#352123" stroke-width="5" stroke-linecap="round"/>
+<path d="M138 149Q160 155 182 149C178 183 143 183 138 149" fill="#632130"/>
+<path d="M146 167Q160 156 174 167Q160 181 146 167" fill="#ff747e"/>
+<path d="M141 150Q160 155 179 150Q177 161 143 156Z" fill="white"/>
+<path d="M89 96Q93 45 132 23Q156 10 187 33Q209 49 228 86L217 102L101 109Z" fill="url(#red)"/>
+<path d="M153 20Q86 9 65 80L120 53" fill="url(#red)"/>
+<circle cx="67" cy="78" r="17" fill="url(#snow)"/>
+<path d="M99 94Q156 74 221 92" fill="none" stroke="url(#snow)" stroke-width="27" stroke-linecap="round"/>
+</g>
+</svg>
 <div id="badge">AI DEPARTMENT</div>
 <button id="enter" lang="ar" dir="rtl" aria-label="ادخل وشغّل الأغنية">ادخل 🎄<svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path fill="currentColor" d="M2 1L17 10 2 19Z"/></svg></button>
 </div>
